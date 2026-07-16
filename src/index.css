@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #1b1f27;
+  --color-paper: #f8f5ef;
+  --color-paper-dim: #f1ece1;
+  --color-teal: #1e5f6b;
+  --color-teal-deep: #164a54;
+  --color-teal-pale: #e4efee;
+  --color-gold: #c99a3d;
+  --color-gold-pale: #f5ebd4;
+  --color-green: #3f8f5f;
+  --color-green-pale: #e6f1e9;
+  --color-danger: #b42318;
+  --color-danger-pale: #f8e8e6;
+  --color-line: #e4dfd3;
+  /*
+   * Spec token was #847F73 (~4.1:1 on paper — fails AA for body text).
+   * Using #6F6A5F (~5.2:1) so muted supporting copy remains readable.
+   */
+  --color-muted: #6f6a5f;
+
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-digits: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --shadow-card: 0 4px 20px rgba(27, 31, 39, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+}
